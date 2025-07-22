@@ -1,0 +1,206 @@
+The Fourier Transform takes a signal from the time domain (what happens over time) to the frequency domain (what frequencies are inside).
+
+Let’s look at the formula for the Fourier Transform (sometimes called the Fourier distribution in older or more physics-based contexts):
+<img width="1658" height="572" alt="image" src="https://github.com/user-attachments/assets/ce12e96e-98da-4dfb-9baf-e555a0da8df4" />
+<img width="1508" height="464" alt="image" src="https://github.com/user-attachments/assets/d0b29eb4-4b5d-4642-a659-4d8f1ac42a1e" />
+<img width="1604" height="644" alt="image" src="https://github.com/user-attachments/assets/ae374fe9-7cff-4562-a979-586653ca9b47" />
+<img width="1750" height="954" alt="image" src="https://github.com/user-attachments/assets/80f14b7d-bbb3-41ad-9636-f1956fd9380e" />
+
+✅ Fourier Transform checks which frequencies are in the signal
+✅ And how much each one contributes
+
+We’re turning a signal into a kind of recipe:
+"Take a little of 10 Hz, a lot of 60 Hz, some 120 Hz…"
+
+🌟 YES! That’s beautifully said.
+
+✅ It checks which frequencies are in the signal
+✅ And how much each one contributes
+
+We’re turning a signal into a kind of recipe:
+"Take a little of 10 Hz, a lot of 60 Hz, some 120 Hz…"
+
+<img width="1300" height="404" alt="image" src="https://github.com/user-attachments/assets/5463a3ee-c46c-432e-be3c-9e004bf6e367" />
+
+#### Question for you:
+Before we take the Fourier Transform — what do you think it will show?
+What frequency will it detect?
+
+Let’s predict first. 😊
+
+<img width="1596" height="670" alt="image" src="https://github.com/user-attachments/assets/fe1737de-917d-4162-98c7-0019991a939d" />
+
+<img width="1262" height="180" alt="image" src="https://github.com/user-attachments/assets/69bf5115-dff7-4580-9151-19769ca15480" />
+<img width="1254" height="914" alt="image" src="https://github.com/user-attachments/assets/f249bbbe-bcb7-4532-b356-e05534e8e5f3" />
+<img width="1358" height="354" alt="image" src="https://github.com/user-attachments/assets/0bbd181f-6914-4014-8d17-034282ae862d" />
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.fft import fft, fftfreq
+
+# Time settings
+Fs = 1000  # Samples per second
+T = 1 / Fs  # Time step
+t = np.arange(0, 1, T)  # 1 second
+
+# Time-domain signal: cosine wave at 5 Hz
+x = np.cos(2 * np.pi * 5 * t)
+
+# Fourier Transform
+N = len(t)
+X = fft(x)
+freqs = fftfreq(N, T)
+
+# Use only positive frequencies
+X_mag = 2.0 / N * np.abs(X[:N // 2])
+freqs_pos = freqs[:N // 2]
+
+# Plot time domain
+plt.figure(figsize=(12, 4))
+plt.subplot(1, 2, 1)
+plt.plot(t, x)
+plt.title("Time Domain")
+plt.xlabel("Time (s)")
+plt.ylabel("Amplitude")
+
+# Plot frequency domain
+plt.subplot(1, 2, 2)
+plt.stem(freqs_pos, X_mag, basefmt=" ")
+plt.title("Frequency Domain")
+plt.xlabel("Frequency (Hz)")
+plt.ylabel("Magnitude")
+plt.xlim(0, 20)
+
+plt.tight_layout()
+plt.show()
+
+```
+This will show:
+
+📈 A cosine wave in the time domain.
+
+🎯 Two spikes in the frequency domain at 5 Hz and -5 Hz (mirrored, but we show just the positive half).
+
+
+<img width="1254" height="736" alt="image" src="https://github.com/user-attachments/assets/e0af5629-d797-45b4-b198-249d8fdf468a" />
+
+Great question! 🤔 The array you're seeing looks like it has 4 columns, but that’s just how it's displayed — not how the data is actually stored.
+
+### What’s going on?
+Python (specifically NumPy) is printing a 1D array (just a single list of values), but to make it easier to read, it wraps the output into columns that fit on your screen.
+
+👉 So even though it looks like 4 columns, it’s still just:
+
+
+x=[1.0, 0.9995, 0.9980, …]
+—a long row of values representing the cosine wave sampled over time.
+
+If you want to check the actual shape of the array, you can run:
+
+```python
+x.shape
+```
+<img width="360" height="134" alt="image" src="https://github.com/user-attachments/assets/f2a7010c-1bfd-47f7-bb24-f1f7692c3ee7" />
+
+<img width="1120" height="704" alt="image" src="https://github.com/user-attachments/assets/4ff831fc-6d27-4961-ae7c-122e8e1a5bd4" />
+
+Great! 🎯 You’re looking at the array of frequencies that match each part of the Fourier Transform result.
+
+Let’s explain what’s happening:
+
+### What is freqs?
+It’s an array of frequency values (in Hz) that line up with the Fourier coefficients in the FFT result.
+
+So if:
+
+- You sampled the signal at 1000 samples/sec (which you did ✅),
+
+- And you collected 1000 samples (1 second of data),
+
+Then the FFT gives you 1000 values back — each one representing a different frequency component.
+
+<img width="1622" height="562" alt="image" src="https://github.com/user-attachments/assets/65f3f215-7db8-4272-9496-82cf61120594" />
+
+⚠️ Important Note:
+Some of these frequencies are negative (like −1 Hz, −2 Hz, …), but they’re not shown here yet. FFT puts them in the second half of the array. You’d see them if you didn’t slice the FFT.
+
+That’s why we usually only look at the positive half for real signals.
+
+💯 YES — you're absolutely right!
+
+This freqs array just tells you:
+
+🔢 Which frequencies each FFT output value corresponds to
+
+But to know:
+
+🎚️ How much of each frequency is present in the signal
+
+—you need to look at the magnitude of the FFT values.
+
+So we need both:
+freqs: tells us the labels (like 0 Hz, 1 Hz, 2 Hz, …)
+
+|X| or np.abs(X): tells us the strength of each frequency
+
+##### Let’s say:
+
+```python
+X = fft(x)
+mag = np.abs(X)
+
+```
+
+<img width="1220" height="774" alt="image" src="https://github.com/user-attachments/assets/2a77fe11-00ab-479a-9091-ff464eb6a478" />
+
+<img width="1316" height="616" alt="image" src="https://github.com/user-attachments/assets/ade6916e-9b9c-45d8-bd5d-d8c903ffe07a" />
+
+## Why do we see nonzero values elsewhere?
+Because:
+
+- Computers use floating-point math, and can't represent zero exactly all the time
+
+- Even though the true answer has only 5 Hz, you still get tiny wiggles elsewhere — just numerical noise
+
+<img width="2230" height="730" alt="image" src="https://github.com/user-attachments/assets/df55bdce-3d10-4c32-967c-c138f41ecb01" />
+
+<img width="1330" height="918" alt="image" src="https://github.com/user-attachments/assets/71bf8bbd-4d07-426f-9956-2521157b1b2c" />
+<img width="1148" height="686" alt="image" src="https://github.com/user-attachments/assets/1107e764-d0bb-4784-95d8-93df46159eae" />
+<img width="1512" height="814" alt="image" src="https://github.com/user-attachments/assets/b1627b6d-2871-4811-9fa3-5bbc622c2bdd" />
+<img width="1342" height="534" alt="image" src="https://github.com/user-attachments/assets/c7a50c84-2c74-487f-84f1-f70bf6ce3f3c" />
+
+---
+<img width="1774" height="952" alt="image" src="https://github.com/user-attachments/assets/34b26a65-ae30-419e-bec3-ca67bdef0ac5" />
+<img width="1192" height="798" alt="image" src="https://github.com/user-attachments/assets/3d4fd75c-a1f9-4707-a787-6036edab8163" />
+<img width="1570" height="846" alt="image" src="https://github.com/user-attachments/assets/b648a623-c368-4377-829c-5466700e1e96" />
+<img width="976" height="744" alt="image" src="https://github.com/user-attachments/assets/655a3ba4-afaf-4c63-a30f-291248fb81d3" />
+<img width="1182" height="284" alt="image" src="https://github.com/user-attachments/assets/3fd2cf85-970d-43d6-9331-0cf80282e1dd" />
+<img width="1110" height="906" alt="image" src="https://github.com/user-attachments/assets/53ad37cc-9c9b-4abe-a4f8-e4d29abb12a4" />
+
+# STFT
+Yes! 🎉 The Short-Time Fourier Transform (STFT) is the next level — perfect for signals that change over time, like speech or music.
+
+Let’s build the idea together.
+
+You already know:
+Fourier Transform tells us what frequencies are in the signal
+
+But it loses when they happen
+
+🤔 Why is that a problem?
+Imagine hearing this sound:
+
+🎵 “Low note… pause… high note!”
+
+The regular Fourier Transform would just say:
+
+“There’s low and high frequency” — but not when each happened!
+
+STFT idea:
+🪟 “Look at a small window of the signal, then take the Fourier Transform.”
+
+We slide a window along the signal, step by step, and get a new Fourier Transform each time. This shows:
+
+🕒 Time vs Frequency — like a little movie of changing frequencies.
+
