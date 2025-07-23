@@ -14,6 +14,8 @@ We’re turning a signal into a kind of recipe:
 
 🌟 YES! That’s beautifully said.
 
+<img width="1050" height="190" alt="image" src="https://github.com/user-attachments/assets/e76dbf57-a84d-4f86-88a5-334615f70fd4" />
+
 ✅ It checks which frequencies are in the signal
 ✅ And how much each one contributes
 
