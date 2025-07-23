@@ -222,3 +222,85 @@ We'll:
 <img width="1310" height="822" alt="image" src="https://github.com/user-attachments/assets/a6ecc98e-42d1-435e-8c9a-5ac0f662766a" />
 <img width="1592" height="1046" alt="image" src="https://github.com/user-attachments/assets/93c683f5-193c-4e2a-8294-c7b89bf40b63" />
 <img width="1696" height="170" alt="image" src="https://github.com/user-attachments/assets/85aca4ec-81c5-463a-b922-4248c03f02cc" />
+
+---
+Here’s the full code:
+- Make a signal that changes over time
+
+- Slide a window
+
+- Take FFTs
+
+- Plot a spectrogram (that’s the STFT picture!)
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.signal import stft
+
+# Sampling settings
+fs = 1000  # Samples per second
+T = 2      # Total time in seconds
+t = np.linspace(0, T, int(fs*T), endpoint=False)
+
+# A signal that changes: 5 Hz sine, then 20 Hz sine
+x = np.concatenate([
+    np.sin(2 * np.pi * 5 * t[:len(t)//2]),
+    np.sin(2 * np.pi * 20 * t[len(t)//2:])
+])
+
+# STFT
+f, time_bins, Zxx = stft(x, fs=fs, nperseg=256, noverlap=128)
+Z_magnitude = np.abs(Zxx)
+
+# Plot spectrogram
+plt.figure(figsize=(10, 4))
+plt.pcolormesh(time_bins, f, Z_magnitude, shading='gouraud')
+plt.title('STFT Spectrogram')
+plt.ylabel('Frequency [Hz]')
+plt.xlabel('Time [sec]')
+plt.colorbar(label='Magnitude')
+plt.tight_layout()
+plt.show()
+
+```
+
+🔍 This will show:
+
+- Low frequencies at first (5 Hz)
+
+- Then a switch to higher frequencies (20 Hz)
+
+- You’ll see the change over time — that’s what makes STFT special.
+
+## Output
+
+<img width="1198" height="954" alt="image" src="https://github.com/user-attachments/assets/0a9c14a4-017d-4c08-b05f-0fff59d24912" />
+
+<img width="1536" height="740" alt="image" src="https://github.com/user-attachments/assets/7a4f87eb-3a6a-47b4-9ad8-be600e546ee0" />
+
+<img width="1438" height="698" alt="image" src="https://github.com/user-attachments/assets/9cf0396f-8604-4f75-88f1-a06f675259ee" />
+
+💡 What is a Fourier coefficient?
+It’s a number that tells you:
+
+🧠 How much of a certain frequency is in the signal?
+🎛️ And what phase (shift) that frequency has?
+
+It’s the result of projecting your signal onto a sine/cosine (or complex exponential) of a certain frequency.
+
+Example:
+If your signal has a 5 Hz wave inside it, and you take the Fourier Transform:
+
+The Fourier coefficient at 5 Hz will be big (like 300 + 0j)
+
+It means: this signal has strong 5 Hz energy
+
+If the coefficient is small (like 0.00001 + 0j), the signal barely contains that frequency.
+
+The coefficient is complex:
+
+Magnitude → how strong
+
+Angle (phase) → how shifted in time
+
