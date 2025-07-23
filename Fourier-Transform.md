@@ -207,3 +207,18 @@ We slide a window along the signal, step by step, and get a new Fourier Transfor
 <img width="1364" height="958" alt="image" src="https://github.com/user-attachments/assets/5ce41f83-e4a4-4e37-8c3c-c54353f9d504" />
 <img width="1652" height="702" alt="image" src="https://github.com/user-attachments/assets/bc899d90-5f1c-4dd1-b440-521a77013a32" />
 <img width="1110" height="718" alt="image" src="https://github.com/user-attachments/assets/96816236-a0a7-4ed0-a05d-0b4b5cf19364" />
+
+## Want to see it in Python now? I’ll walk you through it!
+We'll:
+
+- Make a signal that changes over time
+
+- Slide a window
+
+- Take FFTs
+
+- Plot a spectrogram (that’s the STFT picture!)
+--
+<img width="1310" height="822" alt="image" src="https://github.com/user-attachments/assets/a6ecc98e-42d1-435e-8c9a-5ac0f662766a" />
+<img width="1592" height="1046" alt="image" src="https://github.com/user-attachments/assets/93c683f5-193c-4e2a-8294-c7b89bf40b63" />
+<img width="1696" height="170" alt="image" src="https://github.com/user-attachments/assets/85aca4ec-81c5-463a-b922-4248c03f02cc" />
