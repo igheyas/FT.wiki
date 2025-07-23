@@ -338,3 +338,8 @@ print (math.atan2(0,-1))
 <img width="736" height="268" alt="image" src="https://github.com/user-attachments/assets/d866f545-d3ab-4181-a990-9819c759cca6" />
 
 <img width="1650" height="1054" alt="image" src="https://github.com/user-attachments/assets/b999d21f-4689-42f1-be43-6aed86e13a1f" />
+<img width="1202" height="834" alt="image" src="https://github.com/user-attachments/assets/d77dfec8-576e-43f0-bf7a-e5b2bd6eab21" />
+<img width="1370" height="608" alt="image" src="https://github.com/user-attachments/assets/509f7ae9-283a-4305-839c-03e7e5612ad4" />
+
+# Other Outputs of STFT
+<img width="974" height="538" alt="image" src="https://github.com/user-attachments/assets/b3820545-95f1-4963-af83-8be67ce0ff27" />
