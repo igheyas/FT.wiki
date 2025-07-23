@@ -356,3 +356,31 @@ f, t, Zxx = stft(x, fs=1000, nperseg=256)
 ```
 <img width="1264" height="520" alt="image" src="https://github.com/user-attachments/assets/4de548ac-2651-4b53-aff3-003104ad650a" />
 <img width="1204" height="526" alt="image" src="https://github.com/user-attachments/assets/9c3eb566-03b3-4178-89fc-eeb9b42a5389" />
+<img width="1050" height="190" alt="image" src="https://github.com/user-attachments/assets/fe399dcd-3fc4-4f49-b278-b5f96db83f64" />
+📍 Why isn’t t = 0, 1, 2, 3…?
+That’s because t is showing time in seconds, not sample number.
+
+You sampled at:
+
+```python
+fs = 1000  # samples per second
+
+```
+<img width="1224" height="594" alt="image" src="https://github.com/user-attachments/assets/5709aaf0-79da-484c-a671-745d866f1240" />
+
+✅ Code to check the size of any array:
+
+```python
+print(x.shape)    # shape of x (time signal)
+print(f.shape)    # number of frequency bins
+print(t.shape)    # number of time steps in STFT
+print(Zxx.shape)  # rows = frequencies, cols = time steps
+
+```
+
+<img width="718" height="122" alt="image" src="https://github.com/user-attachments/assets/596c6f3a-6bd1-4cc2-9b5e-a33b92e02c69" />
+<img width="1428" height="696" alt="image" src="https://github.com/user-attachments/assets/3f9b7d16-b466-43c6-97fc-dfc1f1abc7cd" />
+<img width="1430" height="918" alt="image" src="https://github.com/user-attachments/assets/b0a71d0e-e40a-48fb-9eaf-8d670698618f" />
+<img width="1358" height="806" alt="image" src="https://github.com/user-attachments/assets/c1b66026-0c78-4093-a0cb-dfbc04c0074a" />
+
+<img width="1864" height="782" alt="image" src="https://github.com/user-attachments/assets/a7dd53d9-324e-4db7-9855-8a1c448cb574" />
