@@ -309,3 +309,32 @@ Angle (phase) → how shifted in time
 <img width="1186" height="722" alt="image" src="https://github.com/user-attachments/assets/39381195-8071-44cd-9fb7-f72f6f3f3a07" />
 <img width="1624" height="612" alt="image" src="https://github.com/user-attachments/assets/883b4f5b-ca05-44e8-9f5f-ab637ace5192" />
 <img width="970" height="408" alt="image" src="https://github.com/user-attachments/assets/afe72e72-5e5f-42c9-9e16-2ea9c415165a" />
+<img width="1006" height="98" alt="image" src="https://github.com/user-attachments/assets/af628a54-43a9-4c02-83ce-efb871ec741b" />
+<img width="1212" height="658" alt="image" src="https://github.com/user-attachments/assets/692e59f2-225e-45de-ae22-6c74973895df" />
+<img width="1854" height="714" alt="image" src="https://github.com/user-attachments/assets/62cdbc43-c46e-4f85-b4d1-d69035ac9c15" />
+<img width="1100" height="636" alt="image" src="https://github.com/user-attachments/assets/5c378588-34ba-4fbe-a9a6-2b864132b259" />
+<img width="1382" height="362" alt="image" src="https://github.com/user-attachments/assets/cffb35c1-f571-43ba-8a33-f340b2d83f06" />
+
+```python
+#Import math Library
+import math
+
+#fReturn the arc tangent of different numbers
+print (math.atan(0/-1))
+```
+
+<img width="694" height="260" alt="image" src="https://github.com/user-attachments/assets/c5a522bd-7b1d-485d-b43d-b95e63184930" />
+<img width="1680" height="820" alt="image" src="https://github.com/user-attachments/assets/8a9dfb8a-5422-484b-a64f-c31d688b091c" />
+<img width="1608" height="762" alt="image" src="https://github.com/user-attachments/assets/49e2fcae-f1b5-4bfc-861f-10f614556ecd" />
+
+```python
+#Import math Library
+import math
+
+#fReturn the arc tangent of different numbers
+print (math.atan2(0,-1))
+```
+
+<img width="736" height="268" alt="image" src="https://github.com/user-attachments/assets/d866f545-d3ab-4181-a990-9819c759cca6" />
+
+<img width="1650" height="1054" alt="image" src="https://github.com/user-attachments/assets/b999d21f-4689-42f1-be43-6aed86e13a1f" />
