@@ -343,3 +343,14 @@ print (math.atan2(0,-1))
 
 # Other Outputs of STFT
 <img width="974" height="538" alt="image" src="https://github.com/user-attachments/assets/b3820545-95f1-4963-af83-8be67ce0ff27" />
+
+<img width="1334" height="834" alt="image" src="https://github.com/user-attachments/assets/9574cb3a-efe6-470f-ad1b-b65efa978218" />
+<img width="1112" height="712" alt="image" src="https://github.com/user-attachments/assets/0e268d20-0fe3-4fc6-ae7d-a2bfc2e020c3" />
+<img width="900" height="184" alt="image" src="https://github.com/user-attachments/assets/0d16f984-2ba0-4efc-8314-7917ba014c9d" />
+
+```python
+f, t, Zxx = stft(x, fs=1000, nperseg=256)
+
+```
+<img width="1264" height="520" alt="image" src="https://github.com/user-attachments/assets/4de548ac-2651-4b53-aff3-003104ad650a" />
+<img width="1204" height="526" alt="image" src="https://github.com/user-attachments/assets/9c3eb566-03b3-4178-89fc-eeb9b42a5389" />
