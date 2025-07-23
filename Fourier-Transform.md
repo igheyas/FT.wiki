@@ -304,3 +304,8 @@ Magnitude → how strong
 
 Angle (phase) → how shifted in time
 
+<img width="1296" height="662" alt="image" src="https://github.com/user-attachments/assets/2f4a0643-ea80-4703-9c54-25cc44c3f5c8" />
+<img width="1060" height="690" alt="image" src="https://github.com/user-attachments/assets/2c41c304-cd96-4617-853d-a0b59c62a88a" />
+<img width="1186" height="722" alt="image" src="https://github.com/user-attachments/assets/39381195-8071-44cd-9fb7-f72f6f3f3a07" />
+<img width="1624" height="612" alt="image" src="https://github.com/user-attachments/assets/883b4f5b-ca05-44e8-9f5f-ab637ace5192" />
+<img width="970" height="408" alt="image" src="https://github.com/user-attachments/assets/afe72e72-5e5f-42c9-9e16-2ea9c415165a" />
