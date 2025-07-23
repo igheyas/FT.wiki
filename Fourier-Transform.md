@@ -204,3 +204,6 @@ We slide a window along the signal, step by step, and get a new Fourier Transfor
 
 🕒 Time vs Frequency — like a little movie of changing frequencies.
 
+<img width="1364" height="958" alt="image" src="https://github.com/user-attachments/assets/5ce41f83-e4a4-4e37-8c3c-c54353f9d504" />
+<img width="1652" height="702" alt="image" src="https://github.com/user-attachments/assets/bc899d90-5f1c-4dd1-b440-521a77013a32" />
+<img width="1110" height="718" alt="image" src="https://github.com/user-attachments/assets/96816236-a0a7-4ed0-a05d-0b4b5cf19364" />
